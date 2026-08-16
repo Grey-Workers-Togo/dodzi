@@ -58,6 +58,13 @@ def _digit_count(s: str) -> int:
     return sum(1 for c in s if c.isdigit())
 
 
+def contains_phone(text: str) -> bool:
+    """True if `text` contains a phone-shaped digit run (same rule `redact` uses to
+    tag <PHONE>). Reused by engine/signals/structural.py — do not write a second
+    phone matcher (T1.1)."""
+    return any(_digit_count(m.group(0)) in (8, 11) for m in _PHONE.finditer(text))
+
+
 def _sub_phone(match: re.Match[str]) -> str:
     # Only collapse to <PHONE> if the matched span carries exactly 8 local digits
     # (country-code digits, if present, are extra). Anything else is left for the
