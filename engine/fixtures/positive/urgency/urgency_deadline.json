@@ -1,0 +1,17 @@
+{
+  "id": "urgency_deadline",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Dernier delai: aujourd'hui avant 18h, faute de quoi suspension definitive",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.URGENCY"
+    ]
+  }
+}

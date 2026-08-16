@@ -1,0 +1,17 @@
+{
+  "id": "urgency_neg_battery",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Ma batterie est presque morte, je dois repondre vite",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.URGENCY"
+    ]
+  }
+}

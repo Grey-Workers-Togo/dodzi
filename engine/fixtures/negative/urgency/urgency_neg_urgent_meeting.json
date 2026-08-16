@@ -1,0 +1,17 @@
+{
+  "id": "urgency_neg_urgent_meeting",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Reunion urgente demain a 8h, merci d'etre a l'heure",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.URGENCY"
+    ]
+  }
+}
