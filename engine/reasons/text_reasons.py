@@ -112,6 +112,41 @@ register_reason(
 )
 
 register_reason(
+    "TXT.STRANDED",
+    severity=Severity.VERY_HIGH,
+    text={
+        "fr": "L'expéditeur dit être en difficulté loin d'ici (bloqué, volé, hospitalisé) "
+              "et demande de l'argent. C'est l'un des scénarios les plus utilisés.",
+        "en": "The sender claims to be in trouble far away — stranded, robbed, "
+              "hospitalised — and asks for money. One of the most common scripts there is.",
+    },
+    action={
+        "fr": "Appelez la personne sur son numéro habituel avant d'envoyer quoi que ce "
+              "soit. Une vraie urgence résiste à un appel de vérification.",
+        "en": "Call the person on their usual number before sending anything. A real "
+              "emergency survives a verification call.",
+    },
+)
+
+register_reason(
+    "TXT.IMPERSONATE_CELEBRITY",
+    severity=Severity.VERY_HIGH,
+    text={
+        "fr": "L'expéditeur se fait passer pour une personnalité connue. Les artistes, "
+              "footballeurs et milliardaires ne contactent pas des inconnus par message "
+              "privé pour offrir de l'argent.",
+        "en": "The sender is posing as a well-known public figure. Musicians, footballers "
+              "and billionaires do not message strangers privately to give away money.",
+    },
+    action={
+        "fr": "Ne répondez pas et ne payez aucun « frais » pour recevoir un don. "
+              "Bloquez et signalez le compte.",
+        "en": "Do not reply and do not pay any \"fee\" to receive a gift. Block and "
+              "report the account.",
+    },
+)
+
+register_reason(
     "TXT.IMPERSONATE_CONTACT",
     severity=Severity.VERY_HIGH,
     text={
