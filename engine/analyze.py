@@ -1,0 +1,44 @@
+"""Engine entrypoint: Message in, Verdict out. No I/O (doc 03, ADR-0015)."""
+from __future__ import annotations
+
+from engine.envelope import Message, SignalResult, Verdict
+from engine.reasons import reasons_for
+from engine.registry import REGISTRY, Registry, Signal
+from engine.scoring.banding import profile_for
+from engine.scoring.fusion import InteractionBonus, fuse
+
+
+def analyze(
+    msg: Message,
+    *,
+    registry: Registry = REGISTRY,
+    interaction_bonuses: list[InteractionBonus] = (),  # type: ignore[assignment]
+    trust_credit: float = 0.0,
+    locale: str = "fr",
+) -> Verdict:
+    available = registry.available_for(msg)
+    fired: list[tuple[Signal, SignalResult]] = []
+    for sig in available:
+        result = sig.evaluate(msg)
+        if result is not None:
+            fired.append((sig, result))
+
+    trace = fuse(available, fired, interaction_bonuses=interaction_bonuses, trust_credit=trust_credit)
+    band = profile_for(msg.source).band_for(trace.score)
+    reasons = reasons_for([s.code for s, _ in fired], locale=locale)
+
+    return Verdict(
+        band=band,
+        reasons=reasons,
+        # Debug only — callers must not serialise this across an API boundary (ADR-0009).
+        trace={
+            "available": trace.available,
+            "fired": trace.fired,
+            "normaliser": trace.normaliser,
+            "weighted_sum": trace.weighted_sum,
+            "interaction_bonus": trace.interaction_bonus,
+            "trust_credit": trace.trust_credit,
+            "raw": trace.raw,
+            "score": trace.score,
+        },
+    )
