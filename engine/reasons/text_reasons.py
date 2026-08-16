@@ -163,3 +163,79 @@ register_reason(
               "not answer, ask something only they could know.",
     },
 )
+
+register_reason(
+    "TXT.JOB_LURE",
+    severity=Severity.HIGH,
+    text={
+        "fr": "On vous propose un emploi mais on vous demande de payer avant d'être "
+              "embauché·e. Un vrai employeur ne fait jamais payer un poste.",
+        "en": "You are offered a job but asked to pay before being hired. A genuine "
+              "employer never charges you for a position.",
+    },
+    action={
+        "fr": "Ne payez rien. Vérifiez l'entreprise directement sur son site officiel.",
+        "en": "Pay nothing. Verify the company directly through its official website.",
+    },
+)
+
+register_reason(
+    "TXT.INVEST_PROMISE",
+    severity=Severity.HIGH,
+    text={
+        "fr": "On vous promet de doubler ou tripler votre argent avec un gain garanti. "
+              "Aucun investissement réel ne garantit un rendement.",
+        "en": "You are promised your money will double or triple with a guaranteed "
+              "return. No real investment guarantees a return.",
+    },
+    action={
+        "fr": "N'envoyez pas d'argent. Un rendement garanti est toujours un signe "
+              "d'arnaque.",
+        "en": "Do not send money. A guaranteed return is always a red flag.",
+    },
+)
+
+register_reason(
+    "TXT.SECRECY",
+    severity=Severity.MED,
+    text={
+        "fr": "On vous demande de garder ce message secret ou de le supprimer. C'est "
+              "une façon d'empêcher un proche de vous avertir.",
+        "en": "You are asked to keep this message secret or delete it. That is a way of "
+              "stopping someone else from warning you.",
+    },
+    action={
+        "fr": "Parlez-en à quelqu'un de confiance avant d'agir.",
+        "en": "Talk to someone you trust before acting.",
+    },
+)
+
+register_reason(
+    "TXT.CHANNEL_SHIFT",
+    severity=Severity.LOW,
+    text={
+        "fr": "On vous pousse à continuer sur une autre application. Cela retire les "
+              "outils de signalement de la conversation actuelle.",
+        "en": "You are being pushed to continue on another app. That removes this "
+              "conversation's reporting and blocking tools.",
+    },
+    action={
+        "fr": "Restez sur cette conversation, surtout si d'autres signes sont présents.",
+        "en": "Stay on this conversation, especially if other signs are present.",
+    },
+)
+
+register_reason(
+    "TXT.SEXTORTION",
+    severity=Severity.VERY_HIGH,
+    text={
+        "fr": "On vous menace de diffuser des images intimes si vous ne payez pas. "
+              "C'est une extorsion, réelle ou bluffée.",
+        "en": "You are threatened with the release of intimate images unless you pay. "
+              "This is extortion, whether or not the material is real.",
+    },
+    action={
+        "fr": "Ne payez pas. Ne répondez plus. Conservez les messages et signalez-les.",
+        "en": "Do not pay. Stop responding. Keep the messages and report them.",
+    },
+)
