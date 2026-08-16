@@ -1,0 +1,17 @@
+{
+  "id": "otp_request_neg_gate_code",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Le code du portail est 4590, tu peux entrer directement",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.OTP_REQUEST"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "otp_request_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Hello, please send me the code you received, it was meant for my account",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.OTP_REQUEST"
+    ]
+  }
+}

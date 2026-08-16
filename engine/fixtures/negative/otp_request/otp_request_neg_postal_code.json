@@ -1,0 +1,17 @@
+{
+  "id": "otp_request_neg_postal_code",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai bien recu ton code postal, merci beaucoup",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.OTP_REQUEST"
+    ]
+  }
+}

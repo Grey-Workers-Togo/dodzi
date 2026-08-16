@@ -1,0 +1,17 @@
+{
+  "id": "otp_request_fake_validation",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Bonjour, pour valider votre compte, communiquez nous le code a 6 chiffres recu par SMS",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.OTP_REQUEST"
+    ]
+  }
+}

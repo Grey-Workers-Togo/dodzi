@@ -1,0 +1,17 @@
+{
+  "id": "otp_request_neg_real_otp_delivery",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Votre code de verification Yas est 483920. Ne le partagez avec personne.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.OTP_REQUEST"
+    ]
+  }
+}
