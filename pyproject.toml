@@ -8,9 +8,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest",
-    "ruff",
-    "mypy",
+    "pytest>=8",
+    "ruff>=0.16",
+    "mypy>=1.13",
 ]
 
 [tool.pytest.ini_options]

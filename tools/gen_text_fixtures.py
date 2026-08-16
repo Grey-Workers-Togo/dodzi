@@ -37,18 +37,18 @@ CASES: list[tuple[str, str, list[tuple[str, str]], list[tuple[str, str]]]] = [
         "mm_refund",
         "TXT.MM_REFUND",
         [
-            ("agent_script", "Bonjour, je suis agent T-Money. Un transfert de 75 000 F a ete "
-                             "envoye sur votre compte par erreur. Merci de le renvoyer au 90 12 34 56."),
+            ("agent_script", ("Bonjour, je suis agent T-Money. Un transfert de 75 000 F a ete "
+                              "envoye sur votre compte par erreur. Merci de le renvoyer au 90 12 34 56.")),
             ("informal", "Slt, jai fait une erreur de transfert sur ton numero, stp renvoie moi l'argent"),
-            ("formal_pressure", "Madame, transfert effectue par erreur sur votre compte. "
-                                "Veuillez retourner le montant, votre compte sera bloque sinon."),
+            ("formal_pressure", ("Madame, transfert effectue par erreur sur votre compte. "
+                                 "Veuillez retourner le montant, votre compte sera bloque sinon.")),
         ],
         [
-            ("real_flooz_credit", "Vous avez recu 25000 FCFA de KOFFI AMEGAN. "
-                                  "Nouveau solde: 31500 FCFA. ID: 884213"),
+            ("real_flooz_credit", ("Vous avez recu 25000 FCFA de KOFFI AMEGAN. "
+                                   "Nouveau solde: 31500 FCFA. ID: 884213")),
             ("family_transfer", "Papa jai envoye 10000 sur ton compte pour les medicaments, bonne journee"),
-            ("sender_fixes_own_error", "Jai envoye au mauvais numero tout a l'heure, "
-                                       "je vais appeler Flooz pour annuler moi meme"),
+            ("sender_fixes_own_error", ("Jai envoye au mauvais numero tout a l'heure, "
+                                        "je vais appeler Flooz pour annuler moi meme")),
         ],
     ),
     (
@@ -56,13 +56,13 @@ CASES: list[tuple[str, str, list[tuple[str, str]], list[tuple[str, str]]]] = [
         "TXT.OTP_REQUEST",
         [
             ("forward_the_code", "Je t'ai envoye un code par erreur, renvoie moi le code stp"),
-            ("fake_validation", "Bonjour, pour valider votre compte, communiquez nous le code "
-                                "a 6 chiffres recu par SMS"),
+            ("fake_validation", ("Bonjour, pour valider votre compte, communiquez nous le code "
+                                 "a 6 chiffres recu par SMS")),
             ("en_variant", "Hello, please send me the code you received, it was meant for my account"),
         ],
         [
-            ("real_otp_delivery", "Votre code de verification Yas est 483920. "
-                                  "Ne le partagez avec personne."),
+            ("real_otp_delivery", ("Votre code de verification Yas est 483920. "
+                                   "Ne le partagez avec personne.")),
             ("gate_code", "Le code du portail est 4590, tu peux entrer directement"),
             ("postal_code", "J'ai bien recu ton code postal, merci beaucoup"),
         ],
@@ -128,8 +128,8 @@ CASES: list[tuple[str, str, list[tuple[str, str]], list[tuple[str, str]]]] = [
         "TXT.IMPERSONATE_CONTACT",
         [
             ("new_number", "Salut c'est moi, j'ai change de numero, enregistre ce numero stp"),
-            ("broken_phone", "Bonjour maman, mon telephone est casse, j'ecris avec le numero d'un ami. "
-                             "J'ai besoin de 50 000 F rapidement"),
+            ("broken_phone", ("Bonjour maman, mon telephone est casse, j'ecris avec le numero d'un ami. "
+                              "J'ai besoin de 50 000 F rapidement")),
             ("en_variant", "Hi it's me, I lost my phone, save this number please"),
         ],
         [
