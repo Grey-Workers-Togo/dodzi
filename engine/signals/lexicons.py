@@ -92,6 +92,14 @@ LEXICONS: dict[str, dict[str, tuple[str, ...]]] = {
             "service technique de",
             "departement de securite",
             "service anti fraude",
+            # Donor / NGO / funding-agency impersonation — a distinct local family:
+            # "les bailleurs ont approuvé votre financement, réglez les frais".
+            "je represente les bailleurs",
+            "de la part des bailleurs",
+            "je suis le representant",
+            "charge de programme",
+            "je suis mandate par",
+            "responsable du financement",
         ),
         "urgency": (
             "sera bloque",
@@ -143,6 +151,72 @@ LEXICONS: dict[str, dict[str, tuple[str, ...]]] = {
             "afin de debloquer",
             "avant le deblocage",
             "une petite somme pour",
+        ),
+        # Distress-abroad framing. NOT a signal on its own — a real friend really can be
+        # stuck at an airport. TXT.STRANDED requires this AND a money ask (see text.py).
+        "stranded": (
+            "je suis bloque a",
+            "je suis bloque au",
+            "je suis bloque en",
+            "je suis bloque dans",
+            "je suis coince a",
+            "je suis coince au",
+            "je suis coince en",
+            "bloque a l'aeroport",
+            "bloque a l'etranger",
+            "je suis a l'hopital",
+            "j'ai eu un accident",
+            "j'ai ete arrete",
+            "je suis en garde a vue",
+            "on m'a tout vole",
+            "on m'a vole mes affaires",
+            "j'ai perdu mon portefeuille",
+            "mon vol a ete annule",
+            "je n'ai plus d'argent",
+            "je n'ai plus rien sur moi",
+            "je suis en difficulte",
+        ),
+        # Helper family: the ask. Used by compound signals, not registered alone.
+        "money_request": (
+            "envoie moi",
+            "envoyez moi",
+            "j'ai besoin que tu m'envoies",
+            "j'ai besoin que vous m'envoyiez",
+            "peux tu m'envoyer",
+            "pouvez vous m'envoyer",
+            "pourrais tu m'envoyer",
+            "transfere moi",
+            "depose moi",
+            "prete moi",
+            "aide moi avec",
+            "j'ai besoin d'argent",
+            "il me faut de l'argent",
+            "envoie sur ce numero",
+            "envoyer sur ce numero",
+        ),
+        # Celebrity / public-figure impersonation. Self-identification only — naming a
+        # celebrity is not a signal, claiming to *be* one is.
+        "celebrity_claim": (
+            "je suis le vrai",
+            "je suis la vraie",
+            "oui c'est bien moi",
+            "c'est vraiment moi",
+            "mon compte officiel",
+            "compte officiel verifie",
+            "ceci est mon compte prive",
+        ),
+        # Gift/charity framing that celebrity-impersonation scams almost always carry.
+        "celebrity_gift": (
+            "don caritatif",
+            "dons a mes fans",
+            "don a mes fans",
+            "j'aide mes fans",
+            "programme d'aide aux fans",
+            "j'ai choisi quelques fans",
+            "selectionne parmi mes fans",
+            "selectionne parmi mes abonnes",
+            "ma fondation offre",
+            "ma fondation caritative",
         ),
         "impersonate_contact": (
             "j'ai change de numero",
@@ -226,6 +300,45 @@ LEXICONS: dict[str, dict[str, tuple[str, ...]]] = {
             "to release your",
             "small fee to",
         ),
+        "stranded": (
+            "i am stuck in",
+            "i'm stuck in",
+            "i am stranded",
+            "i'm stranded",
+            "stuck at the airport",
+            "i had an accident",
+            "i was arrested",
+            "i have been robbed",
+            "i've been robbed",
+            "i lost my wallet",
+            "my flight was cancelled",
+            "i have no money left",
+        ),
+        "money_request": (
+            "send me",
+            "i need you to send",
+            "can you send me",
+            "could you send me",
+            "transfer me",
+            "wire me",
+            "i need money",
+            "lend me",
+        ),
+        "celebrity_claim": (
+            "i am the real",
+            "i'm the real",
+            "yes it is really me",
+            "this is my official account",
+            "my verified account",
+        ),
+        "celebrity_gift": (
+            "giving to my fans",
+            "gift to my fans",
+            "my foundation is giving",
+            "selected among my fans",
+            "selected among my followers",
+            "charity donation to fans",
+        ),
         "impersonate_contact": (
             "i changed my number",
             "i've changed my number",
@@ -248,6 +361,25 @@ INSTITUTIONS: tuple[str, ...] = (
     "mtn", "momo", "wave", "ecobank", "uba", "coris", "orabank", "bsic",
     "douane", "police", "gendarmerie", "tresor public", "impots",
     "western union", "ria", "moneygram",
+    # Donor / development-funding bodies, impersonated in grant and "financement" scams.
+    "bailleur de fonds", "bailleurs de fonds", "bailleurs", "ong",
+    "unicef", "pnud", "banque mondiale", "union europeenne",
+    "ambassade", "consulat", "agence de financement", "fonds de soutien",
+)
+
+# Public figures impersonated locally. Corpus-driven and expected to grow — add names as
+# they appear in real reports, not speculatively. Matched ONLY behind a self-identification
+# form (see celebrity_self_id): naming a celebrity is not a signal, claiming to be one is.
+CELEBRITIES: tuple[str, ...] = (
+    # International
+    "mike tyson", "rihanna", "cristiano ronaldo", "lionel messi", "elon musk",
+    "bill gates", "mr beast", "mrbeast", "drake", "beyonce", "jay z", "oprah",
+    "kim kardashian", "neymar", "mbappe",
+    # Continental / regional
+    "davido", "wizkid", "burna boy", "tiwa savage", "fally ipupa", "koffi olomide",
+    "youssou ndour", "serge beynaud", "didier drogba", "samuel eto'o",
+    # Togolese
+    "toofan", "king mensah", "santrinos raphael", "emmanuel adebayor",
 )
 
 # Guards: phrases that make a superficially matching message legitimate. The canonical
@@ -333,3 +465,31 @@ def scan(text: str, family: str) -> list[LexHit]:
 def mentions_institution(text: str) -> bool:
     norm = normalise(text)
     return any(rx.search(norm) for rx in _INSTITUTION_RE)
+
+
+# "c'est Rihanna", "je suis le vrai Mike Tyson", "ici Toofan". Self-identification is
+# mandatory — "j'ai regardé le combat de Mike Tyson" must not match.
+_SELF_ID = (
+    r"(?:c'est|c est|cest|je suis|ici|voici"
+    r"|this is|it's|it s|i am|i'm)\s+"
+    r"(?:le\s+vrai\s+|la\s+vraie\s+|the\s+real\s+)?"
+)
+_CELEBRITY_RE = re.compile(
+    _SELF_ID + r"(?:" + "|".join(re.escape(normalise(c)) for c in CELEBRITIES) + r")(?!\w)"
+)
+
+# Amounts. A separator is required in the thousands form so that OTP codes ("483920")
+# and account IDs are not read as money. T1.1 should move this into STR.AMOUNT and have
+# this function delegate — do not maintain two amount matchers.
+_AMOUNT_RE = re.compile(
+    r"(?:\b\d{1,3}(?:[ .,]\d{3})+\b)"
+    r"|(?:\b\d+\s*(?:f\b|fcfa|cfa|xof|euros?|eur\b|dollars?|usd\b|naira|cedis?)\b)"
+)
+
+
+def claims_to_be_celebrity(text: str) -> bool:
+    return bool(_CELEBRITY_RE.search(normalise(text)))
+
+
+def has_amount(text: str) -> bool:
+    return bool(_AMOUNT_RE.search(normalise(text)))
