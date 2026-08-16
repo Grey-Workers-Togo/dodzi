@@ -1,0 +1,17 @@
+{
+  "id": "mm_refund_formal_pressure",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Madame, transfert effectue par erreur sur votre compte. Veuillez retourner le montant, votre compte sera bloque sinon.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.MM_REFUND"
+    ]
+  }
+}

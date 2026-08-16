@@ -1,0 +1,17 @@
+{
+  "id": "mm_refund_neg_family_transfer",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Papa jai envoye 10000 sur ton compte pour les medicaments, bonne journee",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.MM_REFUND"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mm_refund_neg_sender_fixes_own_error",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Jai envoye au mauvais numero tout a l'heure, je vais appeler Flooz pour annuler moi meme",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.MM_REFUND"
+    ]
+  }
+}

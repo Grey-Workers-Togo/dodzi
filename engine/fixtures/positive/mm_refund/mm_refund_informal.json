@@ -1,0 +1,17 @@
+{
+  "id": "mm_refund_informal",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Slt, jai fait une erreur de transfert sur ton numero, stp renvoie moi l'argent",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.MM_REFUND"
+    ]
+  }
+}

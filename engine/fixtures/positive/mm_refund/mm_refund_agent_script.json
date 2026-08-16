@@ -1,0 +1,17 @@
+{
+  "id": "mm_refund_agent_script",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Bonjour, je suis agent T-Money. Un transfert de 75 000 F a ete envoye sur votre compte par erreur. Merci de le renvoyer au 90 12 34 56.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.MM_REFUND"
+    ]
+  }
+}

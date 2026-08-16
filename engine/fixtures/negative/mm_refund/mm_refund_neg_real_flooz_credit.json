@@ -1,0 +1,17 @@
+{
+  "id": "mm_refund_neg_real_flooz_credit",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Vous avez recu 25000 FCFA de KOFFI AMEGAN. Nouveau solde: 31500 FCFA. ID: 884213",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.MM_REFUND"
+    ]
+  }
+}
