@@ -6,13 +6,14 @@ from engine.reasons import reasons_for
 from engine.registry import REGISTRY, Registry, Signal
 from engine.scoring.banding import profile_for
 from engine.scoring.fusion import InteractionBonus, fuse
+from engine.scoring.interactions import BONUSES
 
 
 def analyze(
     msg: Message,
     *,
     registry: Registry = REGISTRY,
-    interaction_bonuses: list[InteractionBonus] = (),  # type: ignore[assignment]
+    interaction_bonuses: list[InteractionBonus] = BONUSES,
     trust_credit: float = 0.0,
     locale: str = "fr",
 ) -> Verdict:
