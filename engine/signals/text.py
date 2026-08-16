@@ -169,3 +169,53 @@ def impersonate_celebrity(msg: Message) -> SignalResult | None:
     if claim and gift:
         return SignalResult(code="TXT.IMPERSONATE_CELEBRITY", confidence=0.8)
     return None
+
+
+@signal("TXT.JOB_LURE", requires=_TEXT, weight=0.70, families=["job_lure"])
+def job_lure(msg: Message) -> SignalResult | None:
+    """Fake job offer that requires paying before being hired.
+
+    Narrow by design: a real job posting is not fraud. Only the payment-before-hire
+    framing — registration fee, work kit, training deposit — qualifies.
+    """
+    return _simple(msg, "job_lure", "TXT.JOB_LURE")
+
+
+@signal("TXT.INVEST_PROMISE", requires=_TEXT, weight=0.65, families=["invest_promise"])
+def invest_promise(msg: Message) -> SignalResult | None:
+    """Guaranteed or extreme investment return — crypto/trading pyramid framing.
+
+    No legitimate investment guarantees returns. Bare mentions of "investissement" are
+    excluded; only the guarantee/multiplier framing fires.
+    """
+    return _simple(msg, "invest_promise", "TXT.INVEST_PROMISE")
+
+
+@signal("TXT.SECRECY", requires=_TEXT, weight=0.55, families=["secrecy"])
+def secrecy(msg: Message) -> SignalResult | None:
+    """Sender instructs the recipient to keep the conversation secret or delete it.
+
+    A legitimate counterparty has no reason to ask you to hide the conversation from
+    people who could warn you. This is the scammer isolating the victim.
+    """
+    return _simple(msg, "secrecy", "TXT.SECRECY")
+
+
+@signal("TXT.CHANNEL_SHIFT", requires=_TEXT, weight=0.40, families=["channel_shift"])
+def channel_shift(msg: Message) -> SignalResult | None:
+    """Push to continue on another platform, away from this channel's report/block tools.
+
+    Weak alone — plenty of legitimate conversations move between WhatsApp and Telegram —
+    but it removes the safety net the current channel offers, so it counts.
+    """
+    return _simple(msg, "channel_shift", "TXT.CHANNEL_SHIFT")
+
+
+@signal("TXT.SEXTORTION", requires=_TEXT, weight=0.90, families=["sextortion"])
+def sextortion(msg: Message) -> SignalResult | None:
+    """Threat to distribute intimate images/video unless paid.
+
+    Extortion via manufactured or claimed compromising material. Fires on the threat
+    itself, independent of whether any material actually exists.
+    """
+    return _simple(msg, "sextortion", "TXT.SEXTORTION")
