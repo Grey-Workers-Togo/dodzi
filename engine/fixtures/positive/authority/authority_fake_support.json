@@ -1,0 +1,17 @@
+{
+  "id": "authority_fake_support",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Service client de Togocel: nous avons detecte une activite suspecte",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.AUTHORITY"
+    ]
+  }
+}

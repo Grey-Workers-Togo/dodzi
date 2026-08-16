@@ -1,0 +1,17 @@
+{
+  "id": "authority_neg_real_brand_sms",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Yas Togo: votre facture du mois est disponible dans l'application",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.AUTHORITY"
+    ]
+  }
+}

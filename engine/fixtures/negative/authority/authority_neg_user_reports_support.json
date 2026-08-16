@@ -1,0 +1,17 @@
+{
+  "id": "authority_neg_user_reports_support",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Le service client m'a dit de rappeler demain matin",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.AUTHORITY"
+    ]
+  }
+}

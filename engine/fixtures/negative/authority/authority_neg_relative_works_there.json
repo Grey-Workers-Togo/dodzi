@@ -1,0 +1,17 @@
+{
+  "id": "authority_neg_relative_works_there",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Mon frere est agent chez Moov, il peut nous aider pour le dossier",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.AUTHORITY"
+    ]
+  }
+}
