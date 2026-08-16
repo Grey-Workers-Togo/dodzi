@@ -53,6 +53,7 @@ confirmation.
 | [11 — Delivery formats](docs/11-delivery-formats.md) | Android app, bots, what we're not building |
 | [12 — WhatsApp forward-to-check](docs/12-whatsapp-forward-to-check.md) | Spec for the first surface to ship |
 | [13 — Naming](docs/13-naming.md) | Why *Dodzi*, and what to verify |
+| [14 — Multilingual](docs/14-multilingual.md) | Output vs input language, code-switching, Ewe/Mina phasing |
 | [ADRs](docs/adr/README.md) | 16 decisions, with the reasoning preserved |
 
 ## The four things to read first
