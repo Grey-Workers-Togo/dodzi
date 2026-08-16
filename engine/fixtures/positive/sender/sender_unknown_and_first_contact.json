@@ -1,0 +1,23 @@
+{
+  "id": "sender_unknown_and_first_contact",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "sender": {
+      "raw": "+22890123456",
+      "is_known_contact": false,
+      "first_seen_at": "2026-08-16T08:00:00Z"
+    },
+    "content": {
+      "text": "Bonjour, je suis interesse par ton offre d'emploi.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "SND.UNKNOWN",
+      "SND.FIRST_CONTACT"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sender_foreign_cc_authority_claim",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "sender": {
+      "raw": "+2348012345678",
+      "is_known_contact": false
+    },
+    "content": {
+      "text": "Bonjour, je suis l'agent officiel de Togocel, votre ligne sera bloquee.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "SND.FOREIGN_CC"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sender_name_mismatch",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "sender": {
+      "display_name": "Ecobank Support",
+      "is_known_contact": false
+    },
+    "content": {
+      "text": "Votre compte necessite une verification.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "SND.NAME_MISMATCH"
+    ]
+  }
+}

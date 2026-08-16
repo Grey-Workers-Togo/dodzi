@@ -1,0 +1,26 @@
+{
+  "id": "sender_known_contact_local",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "sender": {
+      "raw": "+22890123456",
+      "display_name": "Maman",
+      "is_known_contact": true,
+      "first_seen_at": "2020-01-01T08:00:00Z"
+    },
+    "content": {
+      "text": "Bonjour mon fils, comment vas-tu aujourd'hui ?",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "SND.UNKNOWN",
+      "SND.FIRST_CONTACT",
+      "SND.FOREIGN_CC",
+      "SND.NAME_MISMATCH"
+    ]
+  }
+}
