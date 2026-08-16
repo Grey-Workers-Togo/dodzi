@@ -1,0 +1,17 @@
+{
+  "id": "stranded_neg_real_delay",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Je suis bloque a l'aeroport de Paris, mon vol a ete annule, je rentre demain matin",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.STRANDED"
+    ]
+  }
+}

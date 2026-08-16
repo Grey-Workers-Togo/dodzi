@@ -1,0 +1,17 @@
+{
+  "id": "stranded_robbed_airport",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Salut, je suis coince a l'aeroport, on m'a tout vole. Peux tu m'envoyer 50 000 F stp",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.STRANDED"
+    ]
+  }
+}

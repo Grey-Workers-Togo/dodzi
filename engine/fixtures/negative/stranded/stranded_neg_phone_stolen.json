@@ -1,0 +1,17 @@
+{
+  "id": "stranded_neg_phone_stolen",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "On m'a vole mon telephone au grand marche, je rachete une puce demain",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.STRANDED"
+    ]
+  }
+}

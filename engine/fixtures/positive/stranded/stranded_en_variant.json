@@ -1,0 +1,17 @@
+{
+  "id": "stranded_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Hi, I'm stranded in Dubai and I need you to send me 300 dollars urgently",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.STRANDED"
+    ]
+  }
+}

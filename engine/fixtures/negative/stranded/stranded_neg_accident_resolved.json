@@ -1,0 +1,17 @@
+{
+  "id": "stranded_neg_accident_resolved",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai eu un accident de voiture hier mais tout va bien maintenant",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.STRANDED"
+    ]
+  }
+}

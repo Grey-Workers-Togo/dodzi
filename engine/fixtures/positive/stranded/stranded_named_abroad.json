@@ -1,0 +1,17 @@
+{
+  "id": "stranded_named_abroad",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Bonjour, c'est Emmanuel. Je suis bloque au Ghana et j'ai besoin que tu m'envoies 200 000 F rapidement",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.STRANDED"
+    ]
+  }
+}
