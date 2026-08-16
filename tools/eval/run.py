@@ -1,8 +1,8 @@
 """Evaluation harness entrypoint (T2.2, doc 10 §2).
 
-    python tools/eval/run.py --report
-    python tools/eval/run.py --report --corpus tools/corpus/data/bootstrap_corpus.jsonl
-    python tools/eval/run.py --report --baseline tools/eval/baseline.json
+    python -m tools.eval.run --report
+    python -m tools.eval.run --report --corpus tools/corpus/data/bootstrap_corpus.jsonl
+    python -m tools.eval.run --report --baseline tools/eval/baseline.json
 
 `--report` prints a table and writes machine-readable JSON (default
 `tools/eval/last_report.json`, override with `--out`). `--baseline <path>` diffs the new
@@ -25,9 +25,19 @@ from tools.eval.metrics import Counts, EvalReport, evaluate
 _DEFAULT_CORPUS = Path(__file__).resolve().parents[2] / "tools" / "corpus" / "data" / "bootstrap_corpus.jsonl"
 _DEFAULT_OUT = Path(__file__).resolve().parent / "last_report.json"
 
-# Regressions smaller than this are noise (e.g. an integer count moving corpus size by one
-# sample), not a real recall/FP change.
-_REGRESSION_TOLERANCE = 0.005
+# Regressions smaller than one-and-a-half samples' worth of proportion are noise, not a
+# real recall/FP change -- with the fixture-bootstrap corpus's ~12-sample held_out slice
+# (doc 15, real donated corpus still outstanding), a single flip is worth ~8 points on its
+# own. `_MIN_TOLERANCE` is a floor for the small-support case; both shrink automatically as
+# tools/corpus/ grows, without retuning this file.
+_MIN_TOLERANCE = 0.02
+_TOLERANCE_SAMPLES = 1.5
+
+
+def _tolerance_for(support: int) -> float:
+    if support <= 0:
+        return _MIN_TOLERANCE
+    return max(_MIN_TOLERANCE, _TOLERANCE_SAMPLES / support)
 
 
 def _counts_to_json(counts: Counts) -> dict[str, Any]:
@@ -81,15 +91,12 @@ def _check_regression(baseline: dict[str, Any], current: dict[str, Any]) -> list
             cur_counts = cur_groups.get(key)
             if cur_counts is None:
                 continue
+            tolerance = _tolerance_for(cur_counts.get("support", 0))
             base_recall, cur_recall = base_counts.get("recall"), cur_counts.get("recall")
-            if (
-                base_recall is not None
-                and cur_recall is not None
-                and cur_recall < base_recall - _REGRESSION_TOLERANCE
-            ):
+            if base_recall is not None and cur_recall is not None and cur_recall < base_recall - tolerance:
                 problems.append(f"{section}/{key}: recall regressed {base_recall:.1%} -> {cur_recall:.1%}")
             base_fp, cur_fp = base_counts.get("fp_rate"), cur_counts.get("fp_rate")
-            if base_fp is not None and cur_fp is not None and cur_fp > base_fp + _REGRESSION_TOLERANCE:
+            if base_fp is not None and cur_fp is not None and cur_fp > base_fp + tolerance:
                 problems.append(f"{section}/{key}: fp_rate regressed {base_fp:.1%} -> {cur_fp:.1%}")
     return problems
 

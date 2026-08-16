@@ -1,0 +1,108 @@
+{
+  "overall": {
+    "support": 12,
+    "true_positive": 5,
+    "false_negative": 7,
+    "false_positive": 0,
+    "true_negative": 0,
+    "recall": 0.4166666666666667,
+    "precision": 1.0,
+    "fp_rate": null
+  },
+  "per_family": {
+    "channel_shift": {
+      "support": 2,
+      "true_positive": 0,
+      "false_negative": 2,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.0,
+      "precision": null,
+      "fp_rate": null
+    },
+    "impersonate_celebrity": {
+      "support": 2,
+      "true_positive": 1,
+      "false_negative": 1,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.5,
+      "precision": 1.0,
+      "fp_rate": null
+    },
+    "sextortion": {
+      "support": 4,
+      "true_positive": 2,
+      "false_negative": 2,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.5,
+      "precision": 1.0,
+      "fp_rate": null
+    },
+    "stranded": {
+      "support": 2,
+      "true_positive": 2,
+      "false_negative": 0,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "fp_rate": null
+    },
+    "structural": {
+      "support": 2,
+      "true_positive": 0,
+      "false_negative": 2,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.0,
+      "precision": null,
+      "fp_rate": null
+    }
+  },
+  "per_lang": {
+    "en": {
+      "support": 4,
+      "true_positive": 1,
+      "false_negative": 3,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.25,
+      "precision": 1.0,
+      "fp_rate": null
+    },
+    "fr": {
+      "support": 8,
+      "true_positive": 4,
+      "false_negative": 4,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.5,
+      "precision": 1.0,
+      "fp_rate": null
+    }
+  },
+  "per_channel": {
+    "whatsapp": {
+      "support": 6,
+      "true_positive": 1,
+      "false_negative": 5,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.16666666666666666,
+      "precision": 1.0,
+      "fp_rate": null
+    },
+    "whatsapp_forward": {
+      "support": 6,
+      "true_positive": 4,
+      "false_negative": 2,
+      "false_positive": 0,
+      "true_negative": 0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "fp_rate": null
+    }
+  }
+}

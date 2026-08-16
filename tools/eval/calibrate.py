@@ -27,7 +27,7 @@ regenerating once real donations land — that is exactly what re-running this s
 it is a one-command operation, not a rewrite.
 
 Usage:
-    python tools/eval/calibrate.py
+    python -m tools.eval.calibrate
 """
 from __future__ import annotations
 

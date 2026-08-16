@@ -14,8 +14,8 @@ Two different questions, deliberately kept separate:
    decays. It is informational, never gating.
 
 Usage:
-    python tools/eval/mutate.py --check     # trivial mutations must not lose recall
-    python tools/eval/mutate.py --report    # clean vs mutated recall, all mutation kinds
+    python -m tools.eval.mutate --check     # trivial mutations must not lose recall
+    python -m tools.eval.mutate --report    # clean vs mutated recall, all mutation kinds
 """
 from __future__ import annotations
 
