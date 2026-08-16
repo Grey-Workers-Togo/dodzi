@@ -1,0 +1,17 @@
+{
+  "id": "invest_promise_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "I will multiply your funds in days, guaranteed returns, this trading platform pays daily.",
+      "language_hint": "en"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.INVEST_PROMISE"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "invest_promise_neg_real_broker",
+  "message": {
+    "message_id": "fixture",
+    "source": "email",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Votre conseiller financier vous propose un rendez-vous pour discuter d'un investissement en obligations d'Etat.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.INVEST_PROMISE"
+    ]
+  }
+}

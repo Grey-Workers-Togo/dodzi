@@ -1,0 +1,17 @@
+{
+  "id": "invest_promise_neg_savings_talk",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai commence a epargner ce mois-ci, on en parle ce soir ?",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.INVEST_PROMISE"
+    ]
+  }
+}

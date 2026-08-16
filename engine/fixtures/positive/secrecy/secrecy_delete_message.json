@@ -1,0 +1,17 @@
+{
+  "id": "secrecy_delete_message",
+  "message": {
+    "message_id": "fixture",
+    "source": "telegram",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "C'est confidentiel entre nous, efface ce message apres lecture stp.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SECRECY"
+    ]
+  }
+}

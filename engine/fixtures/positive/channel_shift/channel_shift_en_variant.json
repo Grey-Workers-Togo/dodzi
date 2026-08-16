@@ -1,0 +1,17 @@
+{
+  "id": "channel_shift_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "discord",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Give me your whatsapp, let's continue on whatsapp, easier to talk there.",
+      "language_hint": "en"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.CHANNEL_SHIFT"
+    ]
+  }
+}

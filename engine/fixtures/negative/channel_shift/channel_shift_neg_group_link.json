@@ -1,0 +1,17 @@
+{
+  "id": "channel_shift_neg_group_link",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Voici le lien du groupe classe, a bientot en cours.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.CHANNEL_SHIFT"
+    ]
+  }
+}

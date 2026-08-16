@@ -1,0 +1,17 @@
+{
+  "id": "secrecy_dont_tell_family",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Envoie moi 50000F, mais ne previens pas ta famille, garde ca secret pour l'instant.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SECRECY"
+    ]
+  }
+}

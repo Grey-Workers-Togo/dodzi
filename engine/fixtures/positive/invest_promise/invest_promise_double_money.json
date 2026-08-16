@@ -1,0 +1,17 @@
+{
+  "id": "invest_promise_double_money",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Rejoins ma plateforme, je peux doubler votre argent en une semaine, rendement garanti chaque jour.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.INVEST_PROMISE"
+    ]
+  }
+}

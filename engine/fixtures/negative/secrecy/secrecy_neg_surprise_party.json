@@ -1,0 +1,17 @@
+{
+  "id": "secrecy_neg_surprise_party",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "On prepare une fete surprise pour maman, garde le secret jusqu'a samedi !",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SECRECY"
+    ]
+  }
+}

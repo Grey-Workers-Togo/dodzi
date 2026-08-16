@@ -1,0 +1,17 @@
+{
+  "id": "secrecy_neg_normal_chat",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Tu viens toujours ce week end ? Dis moi vers quelle heure.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SECRECY"
+    ]
+  }
+}

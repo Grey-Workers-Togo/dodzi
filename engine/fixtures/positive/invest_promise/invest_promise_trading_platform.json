@@ -1,0 +1,17 @@
+{
+  "id": "invest_promise_trading_platform",
+  "message": {
+    "message_id": "fixture",
+    "source": "telegram",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Notre plateforme de trading qui rapporte offre un benefice quotidien garanti, investissement sans risque.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.INVEST_PROMISE"
+    ]
+  }
+}

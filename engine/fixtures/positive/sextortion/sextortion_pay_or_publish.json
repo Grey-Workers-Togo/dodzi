@@ -1,0 +1,17 @@
+{
+  "id": "sextortion_pay_or_publish",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai une video de toi, paye sinon je publie et j'envoie ca a toute ta famille.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SEXTORTION"
+    ]
+  }
+}

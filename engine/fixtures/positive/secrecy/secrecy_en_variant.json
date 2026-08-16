@@ -1,0 +1,17 @@
+{
+  "id": "secrecy_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Please do not tell anyone about this transfer, keep this a secret for now.",
+      "language_hint": "en"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SECRECY"
+    ]
+  }
+}

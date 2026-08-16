@@ -1,0 +1,17 @@
+{
+  "id": "job_lure_neg_interview_invite",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Votre candidature a retenu notre attention, un entretien est propose la semaine prochaine.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.JOB_LURE"
+    ]
+  }
+}

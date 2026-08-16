@@ -1,0 +1,17 @@
+{
+  "id": "sextortion_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "telegram",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "I have intimate photos of you, pay or i will post it to your contacts.",
+      "language_hint": "en"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SEXTORTION"
+    ]
+  }
+}

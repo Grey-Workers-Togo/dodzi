@@ -1,0 +1,17 @@
+{
+  "id": "channel_shift_neg_mentions_app",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai vu ta photo sur telegram hier, elle etait belle.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.CHANNEL_SHIFT"
+    ]
+  }
+}

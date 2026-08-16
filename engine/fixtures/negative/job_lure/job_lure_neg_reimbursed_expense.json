@@ -1,0 +1,17 @@
+{
+  "id": "job_lure_neg_reimbursed_expense",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Pour ton premier jour, apporte juste ta piece d'identite, rien a payer de ton cote.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.JOB_LURE"
+    ]
+  }
+}

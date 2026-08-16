@@ -1,0 +1,17 @@
+{
+  "id": "invest_promise_neg_stock_news",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "La bourse a bien performe cette semaine, ton portefeuille a legerement progresse.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.INVEST_PROMISE"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sextortion_webcam_hack",
+  "message": {
+    "message_id": "fixture",
+    "source": "email",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai pirate ta webcam et j'ai enregistre pendant que tu regardais ton ecran.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SEXTORTION"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "job_lure_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "You have been shortlisted. Please pay the processing fee to be hired so we can send your contract.",
+      "language_hint": "en"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.JOB_LURE"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "secrecy_neg_confidential_work",
+  "message": {
+    "message_id": "fixture",
+    "source": "email",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Ce document est confidentiel, merci de ne pas le partager en dehors de l'equipe projet.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SECRECY"
+    ]
+  }
+}

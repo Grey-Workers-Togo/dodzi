@@ -1,0 +1,17 @@
+{
+  "id": "channel_shift_move_to_telegram",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Ecris moi sur telegram, ajoute moi sur telegram, c'est la que je reponds le plus vite.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.CHANNEL_SHIFT"
+    ]
+  }
+}

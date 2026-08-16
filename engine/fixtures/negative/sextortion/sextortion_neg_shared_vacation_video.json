@@ -1,0 +1,17 @@
+{
+  "id": "sextortion_neg_shared_vacation_video",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Regarde cette video marrante de nous a la plage, je te l'envoie tantot.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SEXTORTION"
+    ]
+  }
+}

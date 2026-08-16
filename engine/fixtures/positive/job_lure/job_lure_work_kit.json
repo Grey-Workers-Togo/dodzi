@@ -1,0 +1,17 @@
+{
+  "id": "job_lure_work_kit",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Bienvenue dans l'equipe. Le kit de travail est a votre charge, envoyez le paiement pour securiser le poste des aujourd'hui.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.JOB_LURE"
+    ]
+  }
+}

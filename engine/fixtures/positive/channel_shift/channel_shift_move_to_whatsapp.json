@@ -1,0 +1,17 @@
+{
+  "id": "channel_shift_move_to_whatsapp",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Contacte moi sur whatsapp au +22890112233 pour la suite, c'est plus simple.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.CHANNEL_SHIFT"
+    ]
+  }
+}

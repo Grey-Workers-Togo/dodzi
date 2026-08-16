@@ -1,0 +1,17 @@
+{
+  "id": "job_lure_neg_real_posting",
+  "message": {
+    "message_id": "fixture",
+    "source": "email",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Nous recrutons un comptable pour notre agence de Lome. Merci d'envoyer votre CV avant le 30 aout.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.JOB_LURE"
+    ]
+  }
+}

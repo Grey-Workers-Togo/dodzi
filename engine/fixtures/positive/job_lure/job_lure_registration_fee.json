@@ -1,0 +1,17 @@
+{
+  "id": "job_lure_registration_fee",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Felicitations, vous etes preselectionne. Merci de payer les frais d'inscription pour le poste avant vendredi.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.JOB_LURE"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sextortion_neg_normal_threat_free",
+  "message": {
+    "message_id": "fixture",
+    "source": "sms",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Tu me dois toujours 5000F du resto de la semaine derniere, tu me les donnes quand ?",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.SEXTORTION"
+    ]
+  }
+}
