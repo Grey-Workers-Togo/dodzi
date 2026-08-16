@@ -1,0 +1,17 @@
+{
+  "id": "impersonate_contact_broken_phone",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Bonjour maman, mon telephone est casse, j'ecris avec le numero d'un ami. J'ai besoin de 50 000 F rapidement",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.IMPERSONATE_CONTACT"
+    ]
+  }
+}

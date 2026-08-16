@@ -1,0 +1,17 @@
+{
+  "id": "impersonate_contact_neg_house_number",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Le numero de la maison a change, c'est maintenant le 12 rue des Palmiers",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.IMPERSONATE_CONTACT"
+    ]
+  }
+}
