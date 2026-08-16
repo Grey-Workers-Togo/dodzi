@@ -1,6 +1,6 @@
-.PHONY: gate test lint typecheck
+.PHONY: gate test lint typecheck privacy
 
-gate: test lint typecheck
+gate: test lint typecheck privacy
 
 test:
 	python -m pytest tests/ -q
@@ -10,3 +10,6 @@ lint:
 
 typecheck:
 	mypy --strict engine/
+
+privacy:
+	python tools/lint_privacy.py

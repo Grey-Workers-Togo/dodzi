@@ -1,0 +1,3 @@
+# Reviewed exceptions to tools/lint_privacy.py, one `path:line` per line.
+# Empty by default (T0.4). Add an entry only with a review comment explaining why the
+# flagged call is not actually a leak.
