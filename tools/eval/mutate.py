@@ -74,15 +74,19 @@ def diacritic_stripping(text: str) -> str:
 
 
 def spacing_insertion(text: str) -> str:
-    """Break every alphabetic word longer than 3 chars into single spaced letters —
-    the classic 'u r g e n t' evasion."""
-
-    def _spread(word: str) -> str:
+    """Break one alphabetic word longer than 3 chars into single spaced letters — the
+    classic 'u r g e n t' evasion. Spreading only one word (not every eligible word in the
+    sentence) keeps the mutation realistic and its real spaces unambiguous: spread two
+    adjacent long words and the single space between them becomes indistinguishable from
+    the spaces inside each spread word, which no amount of pattern-matching can recover —
+    a genuinely different, harder problem than the trivial single-word evasion this
+    mutation targets."""
+    words = text.split(" ")
+    for i, word in enumerate(words):
         if len(word) > 3 and word.isalpha():
-            return " ".join(word)
-        return word
-
-    return " ".join(_spread(w) for w in text.split(" "))
+            words[i] = " ".join(word)
+            break
+    return " ".join(words)
 
 
 def leetspeak(text: str) -> str:
@@ -94,7 +98,9 @@ def leetspeak(text: str) -> str:
     different, harder failure mode than the 'trivial' evasion this harness targets."""
 
     def _leet_one(word: str) -> str:
-        if not word.isalpha():
+        # A single-letter word ('a', 'à') leeted at all becomes 100% digit -- the same
+        # out-of-scope failure mode as a whole-word substitution, just via a shorter word.
+        if not word.isalpha() or len(word) < 2:
             return word
         for i, ch in enumerate(word):
             sub = _LEET_ATTACK_MAP.get(ch.lower())
@@ -106,12 +112,22 @@ def leetspeak(text: str) -> str:
 
 
 def repeat_stretch(text: str) -> str:
-    """'urgent' -> 'urgeeeent' — stretches one vowel per word, deterministically."""
+    """'urgent' -> 'urgeeeent' — stretches a vowel that has no adjacent duplicate of
+    itself, deterministically. `engine/normalize.py`'s repeat-collapse rule reduces any
+    3+ run of the same character to one, with no way to tell a stretched-then-restored
+    single letter from a naturally doubled one ('been', 'fee') caught in the same run —
+    stretching a vowel already flanked by its own duplicate would corrupt the word into a
+    different one, not exercise the evasion this mutation targets."""
 
     def _stretch(word: str) -> str:
         for i, ch in enumerate(word):
-            if ch.lower() in "aeiou":
-                return word[: i + 1] + ch * 3 + word[i + 1 :]
+            if ch.lower() not in "aeiou":
+                continue
+            prev_same = i > 0 and word[i - 1].lower() == ch.lower()
+            next_same = i + 1 < len(word) and word[i + 1].lower() == ch.lower()
+            if prev_same or next_same:
+                continue
+            return word[: i + 1] + ch * 3 + word[i + 1 :]
         return word
 
     return " ".join(_stretch(w) for w in text.split(" "))

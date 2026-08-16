@@ -5,6 +5,13 @@ treated as absent-therefore-zero, when its input is missing (ADR-0015). This is 
 separates the `TXT.IMPERSONATE_CONTACT` false positive (a real friend who genuinely
 changed number, in a long-running thread) from the actual scam: the text is identical,
 the trust inputs are not.
+
+Weights are coupled to `engine/scoring/fusion.py`'s K/THETA (doc 15 T2.4: "thresholds are
+version-coupled to the signal catalogue"). The current corpus (`tools/corpus/data/`)
+carries no sender/thread fields, so `tools/eval/calibrate.py` cannot fit these directly —
+they are re-checked by hand against `tests/test_trust.py` whenever K/THETA are
+recalibrated, and should move into the calibration script once donated samples with real
+sender/thread provenance exist.
 """
 from __future__ import annotations
 
@@ -52,19 +59,19 @@ FACTORS: list[TrustFactor] = [
     TrustFactor(
         code="TRUST.KNOWN_CONTACT",
         requires=("sender.is_known_contact",),
-        weight=1.2,
+        weight=1.5,
         fn=_known_contact,
     ),
     TrustFactor(
         code="TRUST.LONG_THREAD",
         requires=("thread.message_count",),
-        weight=0.7,
+        weight=0.9,
         fn=_long_thread,
     ),
     TrustFactor(
         code="TRUST.PREVIOUSLY_SAFE",
         requires=("sender.previously_marked_safe",),
-        weight=0.9,
+        weight=1.2,
         fn=_previously_marked_safe,
     ),
 ]

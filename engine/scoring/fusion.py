@@ -10,11 +10,7 @@ from dataclasses import dataclass
 
 from engine.envelope import SignalResult
 from engine.registry import Signal
-
-# Fusion curve constants — placeholders until tuned against the corpus (doc 03 §3).
-# Not a claim of calibration; step 1 ships the mechanism, not the numbers.
-K = 6.0
-THETA = 0.35
+from engine.scoring.calibrated_constants import THETA, K
 
 
 @dataclass(frozen=True)

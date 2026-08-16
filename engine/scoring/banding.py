@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from engine.envelope import Band, Source
+from engine.scoring.calibrated_constants import BAND_PROFILES
 
 
 @dataclass(frozen=True)
@@ -27,10 +28,20 @@ class BandProfile:
         return Band.SUR
 
 
-# Defaults mirror doc 03 §3's 35/60/85 baseline. Forward channel is deliberately more
-# sensitive (lower thresholds) per ADR-0015 rule 3 — not yet corpus-tuned (step 1: no I/O).
-_DEFAULT = BandProfile(prudence=35, probable_arnaque=60, arnaque=85)
-_FORWARD = BandProfile(prudence=25, probable_arnaque=50, arnaque=75)
+def _profile(source_key: str, fallback: BandProfile) -> BandProfile:
+    """Uses the fitted thresholds from tools/eval/calibrate.py when available; falls back
+    to the doc 03 §3 baseline for a channel the calibration run had no data for."""
+    fitted = BAND_PROFILES.get(source_key)
+    if fitted is None:
+        return fallback
+    prudence, probable_arnaque, arnaque = fitted
+    return BandProfile(prudence=prudence, probable_arnaque=probable_arnaque, arnaque=arnaque)
+
+
+# Forward channel is deliberately more sensitive (lower thresholds) per ADR-0015 rule 3 —
+# the doc 03 §3 35/60/85 baseline is the fallback when calibration has no data for a source.
+_DEFAULT = _profile("whatsapp", BandProfile(prudence=35, probable_arnaque=60, arnaque=85))
+_FORWARD = _profile("whatsapp_forward", BandProfile(prudence=25, probable_arnaque=50, arnaque=75))
 
 PROFILES: dict[Source, BandProfile] = {
     Source.WHATSAPP: _DEFAULT,  # passive notification-listener capture — full inputs

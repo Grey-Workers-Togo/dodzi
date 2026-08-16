@@ -568,13 +568,15 @@ def scan(text: str, family: str) -> list[LexHit]:
             hits.append(LexHit(family=family, lang=lang, pattern=pattern))
 
     # Second pass for spaced-out evasion ("r e n v o i e  l e  c o d e"). Restricted to
-    # longer patterns so short ones cannot match inside unrelated words.
-    if not hits:
-        flat = despace(text)
-        for lang, pattern, d in _COMPILED_DESPACED.get(family, ()):
-            if d in flat and (lang, pattern) not in seen:
-                seen.add((lang, pattern))
-                hits.append(LexHit(family=family, lang=lang, pattern=pattern))
+    # longer patterns so short ones cannot match inside unrelated words. Always runs, not
+    # just when the first pass found nothing — a message can have one phrase spaced-out
+    # and a second one intact, and both contribute to the hit-count confidence in
+    # engine/signals/text.py's `_confidence`.
+    flat = despace(text)
+    for lang, pattern, d in _COMPILED_DESPACED.get(family, ()):
+        if d in flat and (lang, pattern) not in seen:
+            seen.add((lang, pattern))
+            hits.append(LexHit(family=family, lang=lang, pattern=pattern))
 
     return hits
 
@@ -608,5 +610,15 @@ def claims_to_be_celebrity(text: str) -> bool:
     return bool(_CELEBRITY_RE.search(normalise(text)))
 
 
+_SPACED_LETTERS = re.compile(r"\b(?:[a-z]\s){2,}[a-z]\b")
+
+
 def has_amount(text: str) -> bool:
-    return bool(_AMOUNT_RE.search(normalise(text)))
+    norm = normalise(text)
+    if _AMOUNT_RE.search(norm):
+        return True
+    # Spacing evasion ('300 d o l l a r s') breaks the digit+currency-word alternative's
+    # \b anchors. Full despace() also merges the surrounding words together (no space
+    # left anywhere), which breaks those same \b anchors from the other side — so close
+    # only genuinely letter-by-letter-spaced runs, leaving real word boundaries intact.
+    return bool(_AMOUNT_RE.search(_SPACED_LETTERS.sub(lambda m: m.group(0).replace(" ", ""), norm)))

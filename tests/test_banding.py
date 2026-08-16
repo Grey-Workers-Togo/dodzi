@@ -24,7 +24,9 @@ def test_same_score_bands_stricter_on_passive_whatsapp_than_forward():
 
     passive = profile_for(Source.WHATSAPP)
     forward = profile_for(Source.WHATSAPP_FORWARD)
-    score = 30.0  # above forward's prudence(25) and below passive's prudence(35)
+    # strictly between the two fitted prudence thresholds -- forward should already alert,
+    # passive should not yet
+    score = (forward.prudence + passive.prudence) / 2
     assert forward.band_for(score) == Band.PRUDENCE
     assert passive.band_for(score) == Band.SUR
 
@@ -33,6 +35,6 @@ def test_band_thresholds_are_inclusive_lower_bound():
     sms = profile_for(Source.SMS)
     from engine.envelope import Band
 
-    assert sms.band_for(34.9).value == Band.SUR.value
-    assert sms.band_for(35).value == Band.PRUDENCE.value
-    assert sms.band_for(85).value == Band.ARNAQUE.value
+    assert sms.band_for(sms.prudence - 0.1).value == Band.SUR.value
+    assert sms.band_for(sms.prudence).value == Band.PRUDENCE.value
+    assert sms.band_for(sms.arnaque).value == Band.ARNAQUE.value
