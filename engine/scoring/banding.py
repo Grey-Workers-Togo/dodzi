@@ -33,7 +33,8 @@ _DEFAULT = BandProfile(prudence=35, probable_arnaque=60, arnaque=85)
 _FORWARD = BandProfile(prudence=25, probable_arnaque=50, arnaque=75)
 
 PROFILES: dict[Source, BandProfile] = {
-    Source.WHATSAPP: _FORWARD,
+    Source.WHATSAPP: _DEFAULT,  # passive notification-listener capture — full inputs
+    Source.WHATSAPP_FORWARD: _FORWARD,  # forward-to-check — text only (doc 12, ADR-0015 rule 3)
     Source.SMS: _DEFAULT,
     Source.TELEGRAM: _DEFAULT,
     Source.DISCORD: _DEFAULT,

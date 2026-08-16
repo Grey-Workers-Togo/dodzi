@@ -36,7 +36,7 @@ def test_missing_sender_input_does_not_lower_score():
     reg = _registry_with_pair()
 
     on_device = make_msg(Source.SMS, with_sender=True)
-    forwarded = make_msg(Source.WHATSAPP, with_sender=False)
+    forwarded = make_msg(Source.WHATSAPP_FORWARD, with_sender=False)
 
     v_device = analyze(on_device, registry=reg)
     v_forward = analyze(forwarded, registry=reg)
@@ -54,7 +54,7 @@ def test_interaction_bonus_requires_full_availability():
     bonus = [InteractionBonus(codes=("ZTEST.MM_REFUND", "ZTEST.SND_UNKNOWN"), bonus=0.5)]
 
     on_device = make_msg(Source.SMS, with_sender=True)  # both signals available and fired
-    forwarded = make_msg(Source.WHATSAPP, with_sender=False)  # ZTEST.SND_UNKNOWN unavailable
+    forwarded = make_msg(Source.WHATSAPP_FORWARD, with_sender=False)  # ZTEST.SND_UNKNOWN unavailable
 
     v_device = analyze(on_device, registry=reg, interaction_bonuses=bonus)
     v_forward = analyze(forwarded, registry=reg, interaction_bonuses=bonus)

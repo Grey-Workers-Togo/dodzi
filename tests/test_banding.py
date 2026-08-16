@@ -3,11 +3,30 @@ from engine.scoring.banding import profile_for
 
 
 def test_forward_channel_more_sensitive_than_default():
-    wa = profile_for(Source.WHATSAPP)
+    forward = profile_for(Source.WHATSAPP_FORWARD)
     sms = profile_for(Source.SMS)
-    assert wa.prudence < sms.prudence
-    assert wa.probable_arnaque < sms.probable_arnaque
-    assert wa.arnaque < sms.arnaque
+    assert forward.prudence < sms.prudence
+    assert forward.probable_arnaque < sms.probable_arnaque
+    assert forward.arnaque < sms.arnaque
+
+
+def test_passive_whatsapp_and_forward_whatsapp_use_different_profiles():
+    """T0.1: passive capture (full inputs) must not inherit the forward channel's
+    over-sensitive thresholds just because both are 'WhatsApp' (doc 15 known defect)."""
+    passive = profile_for(Source.WHATSAPP)
+    forward = profile_for(Source.WHATSAPP_FORWARD)
+    assert passive != forward
+    assert passive.prudence > forward.prudence
+
+
+def test_same_score_bands_stricter_on_passive_whatsapp_than_forward():
+    from engine.envelope import Band
+
+    passive = profile_for(Source.WHATSAPP)
+    forward = profile_for(Source.WHATSAPP_FORWARD)
+    score = 30.0  # above forward's prudence(25) and below passive's prudence(35)
+    assert forward.band_for(score) == Band.PRUDENCE
+    assert passive.band_for(score) == Band.SUR
 
 
 def test_band_thresholds_are_inclusive_lower_bound():

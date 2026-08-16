@@ -5,6 +5,6 @@ Importing this package registers every signal. Any entrypoint that calls
 and every message scores as "sûr". The fixture harness and tests do this via
 tests/conftest.py.
 """
-from engine.signals import text  # noqa: F401  — import registers the TXT.* signals
+from engine.signals import text
 
 __all__ = ["text"]

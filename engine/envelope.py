@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 class Source(str, Enum):
     WHATSAPP = "whatsapp"
+    WHATSAPP_FORWARD = "whatsapp_forward"
     SMS = "sms"
     TELEGRAM = "telegram"
     DISCORD = "discord"

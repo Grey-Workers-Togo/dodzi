@@ -26,8 +26,19 @@ _HOMOGLYPHS = str.maketrans(
 # would destroy amounts — "75000 F" must stay "75000 F", not become "tsooo f".
 _LEET = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "€": "e"}
 
-# Zero-width and formatting characters used to break up keywords.
-_INVISIBLE = re.compile(r"[​-‏‪-‮⁠﻿­]")
+# Zero-width and formatting characters used to break up keywords:
+# U+200B-U+200F (zero-width space..right-to-left mark), U+202A-U+202E (bidi controls),
+# U+2060 (word joiner), U+FEFF (BOM), U+00AD (soft hyphen).
+_INVISIBLE_RANGES = [
+    (0x200B, 0x200F),  # zero-width space .. right-to-left mark
+    (0x202A, 0x202E),  # bidi control characters
+    (0x2060, 0x2060),  # word joiner
+    (0xFEFF, 0xFEFF),  # byte-order mark
+    (0x00AD, 0x00AD),  # soft hyphen
+]
+_INVISIBLE = re.compile(
+    "[" + "".join(f"{chr(lo)}-{chr(hi)}" if lo != hi else chr(lo) for lo, hi in _INVISIBLE_RANGES) + "]"
+)
 
 # Digits are excluded on purpose: collapsing them turns "75000 F" into "750 F" and
 # destroys every amount in the corpus. Letters and punctuation only.
