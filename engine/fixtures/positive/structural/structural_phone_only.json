@@ -1,0 +1,17 @@
+{
+  "id": "structural_phone_only",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Voici le numero de mon collegue au bureau: 90 12 34 56, il pourra t'aider avec le dossier.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "STR.PHONE_IN_TEXT"
+    ]
+  }
+}

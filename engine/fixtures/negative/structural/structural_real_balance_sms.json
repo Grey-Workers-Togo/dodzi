@@ -1,0 +1,17 @@
+{
+  "id": "structural_real_balance_sms",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Votre solde Flooz est de 12.500 F au 31/07. Assistance: 90 12 34 56.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "STR.WALLET_ID"
+    ]
+  }
+}

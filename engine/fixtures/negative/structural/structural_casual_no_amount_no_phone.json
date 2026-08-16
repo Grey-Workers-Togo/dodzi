@@ -1,0 +1,20 @@
+{
+  "id": "structural_casual_no_amount_no_phone",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Hey, are we still meeting for lunch today?",
+      "language_hint": "en"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "STR.AMOUNT",
+      "STR.PHONE_IN_TEXT",
+      "STR.WALLET_ID",
+      "STR.LANG_MIX"
+    ]
+  }
+}

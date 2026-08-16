@@ -1,0 +1,19 @@
+{
+  "id": "structural_wallet_amount_phone",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Transfert par erreur de 75.000 F sur ton compte, envoie moi l'argent au 90 12 34 56",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "STR.AMOUNT",
+      "STR.PHONE_IN_TEXT",
+      "STR.WALLET_ID"
+    ]
+  }
+}

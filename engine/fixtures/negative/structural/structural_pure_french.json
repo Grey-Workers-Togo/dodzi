@@ -1,0 +1,17 @@
+{
+  "id": "structural_pure_french",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Bonjour, comment vas-tu aujourd'hui ? On se voit ce soir comme prevu.",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "STR.LANG_MIX"
+    ]
+  }
+}
