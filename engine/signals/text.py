@@ -11,7 +11,12 @@ from __future__ import annotations
 
 from engine.envelope import Message, SignalResult
 from engine.registry import signal
-from engine.signals.lexicons import mentions_institution, scan
+from engine.signals.lexicons import (
+    claims_to_be_celebrity,
+    has_amount,
+    mentions_institution,
+    scan,
+)
 
 _TEXT = ["content.text"]
 
@@ -108,3 +113,59 @@ def impersonate_contact(msg: Message) -> SignalResult | None:
     must never be allowed to reach a top band on its own once sender inputs exist.
     """
     return _simple(msg, "impersonate_contact", "TXT.IMPERSONATE_CONTACT")
+
+
+@signal("TXT.STRANDED", requires=_TEXT, weight=0.80, families=["stranded"])
+def stranded(msg: Message) -> SignalResult | None:
+    """"I'm stuck abroad / robbed / in hospital — send me money."
+
+    COMPOUND, and deliberately so. Distress alone is not fraud: a friend really can be
+    stuck at an airport, and firing on that would be a cruel false positive at the worst
+    possible moment. This fires only when distress framing is paired with an actual ask —
+    a money-request phrase or a currency amount.
+
+    Pairs lethally with TXT.IMPERSONATE_CONTACT ("c'est Emmanuel, je suis bloqué au
+    Ghana, envoie-moi 200 000 F") and with TXT.IMPERSONATE_CELEBRITY. Declare both as
+    interaction bonuses in T1.4.
+    """
+    text = msg.content.text or ""
+    distress = scan(text, "stranded")
+    if not distress:
+        return None
+
+    asks = scan(text, "money_request")
+    if not asks and not has_amount(text):
+        return None
+
+    # Distress + explicit ask + a named amount is the full script.
+    confidence = 1.0 if (asks and has_amount(text)) else 0.8
+    return SignalResult(code="TXT.STRANDED", confidence=confidence)
+
+
+@signal("TXT.IMPERSONATE_CELEBRITY", requires=_TEXT, weight=0.90, families=["impersonate_celebrity"])
+def impersonate_celebrity(msg: Message) -> SignalResult | None:
+    """Sender claims to be a public figure — footballer, musician, philanthropist.
+
+    Enormous locally, usually as a fake-gift or fake-charity hook ("j'ai choisi quelques
+    fans pour un don"), and often the entry point to an advance-fee ask.
+
+    Two independent routes to firing, because the scripts vary:
+      1. self-identification immediately before a known name — "c'est Rihanna",
+         "je suis le vrai Mike Tyson";
+      2. a generic authenticity claim ("mon compte officiel vérifié") paired with the
+         fan-gift framing, which catches impersonation of figures not yet on the list.
+
+    Merely naming a celebrity never fires. "J'ai regardé le combat de Mike Tyson" is a
+    hard negative, and the CELEBRITIES list is corpus-driven — extend it from real
+    reports, never speculatively.
+    """
+    text = msg.content.text or ""
+    named = claims_to_be_celebrity(text)
+    claim = scan(text, "celebrity_claim")
+    gift = scan(text, "celebrity_gift")
+
+    if named:
+        return SignalResult(code="TXT.IMPERSONATE_CELEBRITY", confidence=1.0 if gift else 0.9)
+    if claim and gift:
+        return SignalResult(code="TXT.IMPERSONATE_CELEBRITY", confidence=0.8)
+    return None
