@@ -138,6 +138,42 @@ CASES: list[tuple[str, str, list[tuple[str, str]], list[tuple[str, str]]]] = [
             ("house_number", "Le numero de la maison a change, c'est maintenant le 12 rue des Palmiers"),
         ],
     ),
+    (
+        # Compound signal: distress + an actual ask. The hard negatives are people who
+        # really are in trouble and are NOT asking for money — firing on those would be
+        # a false positive at the worst possible moment.
+        "stranded",
+        "TXT.STRANDED",
+        [
+            ("named_abroad", ("Bonjour, c'est Emmanuel. Je suis bloque au Ghana et j'ai besoin "
+                              "que tu m'envoies 200 000 F rapidement")),
+            ("robbed_airport", ("Salut, je suis coince a l'aeroport, on m'a tout vole. "
+                                "Peux tu m'envoyer 50 000 F stp")),
+            ("en_variant", "Hi, I'm stranded in Dubai and I need you to send me 300 dollars urgently"),
+        ],
+        [
+            ("real_delay", ("Je suis bloque a l'aeroport de Paris, mon vol a ete annule, "
+                            "je rentre demain matin")),
+            ("accident_resolved", "J'ai eu un accident de voiture hier mais tout va bien maintenant"),
+            ("phone_stolen", "On m'a vole mon telephone au grand marche, je rachete une puce demain"),
+        ],
+    ),
+    (
+        "impersonate_celebrity",
+        "TXT.IMPERSONATE_CELEBRITY",
+        [
+            ("rihanna_gift", ("Bonjour, c'est Rihanna. Tu as ete selectionne parmi mes fans "
+                              "pour mon don caritatif")),
+            ("tyson_verified", "Je suis le vrai Mike Tyson, ceci est mon compte prive"),
+            ("en_foundation", ("Hello, this is Cristiano Ronaldo. My foundation is giving to "
+                               "selected fans this month")),
+        ],
+        [
+            ("watched_fight", "J'ai regarde le combat de Mike Tyson hier soir, c'etait fou"),
+            ("new_album", "Rihanna a sorti un nouvel album, c'est vraiment bien"),
+            ("concert", "Toofan passe en concert a Lome samedi, on y va ensemble?"),
+        ],
+    ),
 ]
 
 
