@@ -36,6 +36,7 @@ class Sender(BaseModel):
     display_name: str | None = None
     is_known_contact: bool | None = None
     first_seen_at: str | None = None
+    previously_marked_safe: bool | None = None
 
 
 class Attachment(BaseModel):
