@@ -7,6 +7,7 @@ from engine.registry import REGISTRY, Registry, Signal
 from engine.scoring.banding import profile_for
 from engine.scoring.fusion import InteractionBonus, fuse
 from engine.scoring.interactions import BONUSES
+from engine.scoring.trust import compute_trust_credit
 
 
 def analyze(
@@ -14,7 +15,7 @@ def analyze(
     *,
     registry: Registry = REGISTRY,
     interaction_bonuses: list[InteractionBonus] = BONUSES,
-    trust_credit: float = 0.0,
+    trust_credit: float | None = None,
     locale: str = "fr",
 ) -> Verdict:
     available = registry.available_for(msg)
@@ -24,7 +25,10 @@ def analyze(
         if result is not None:
             fired.append((sig, result))
 
-    trace = fuse(available, fired, interaction_bonuses=interaction_bonuses, trust_credit=trust_credit)
+    resolved_trust_credit = compute_trust_credit(msg) if trust_credit is None else trust_credit
+    trace = fuse(
+        available, fired, interaction_bonuses=interaction_bonuses, trust_credit=resolved_trust_credit
+    )
     band = profile_for(msg.source).band_for(trace.score)
     reasons = reasons_for([s.code for s, _ in fired], locale=locale)
 
