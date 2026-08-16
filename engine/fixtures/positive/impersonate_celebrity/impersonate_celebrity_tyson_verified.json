@@ -1,0 +1,17 @@
+{
+  "id": "impersonate_celebrity_tyson_verified",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Je suis le vrai Mike Tyson, ceci est mon compte prive",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.IMPERSONATE_CELEBRITY"
+    ]
+  }
+}

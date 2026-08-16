@@ -1,0 +1,17 @@
+{
+  "id": "impersonate_celebrity_en_foundation",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Hello, this is Cristiano Ronaldo. My foundation is giving to selected fans this month",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.IMPERSONATE_CELEBRITY"
+    ]
+  }
+}

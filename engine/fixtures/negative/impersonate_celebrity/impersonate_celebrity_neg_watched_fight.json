@@ -1,0 +1,17 @@
+{
+  "id": "impersonate_celebrity_neg_watched_fight",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai regarde le combat de Mike Tyson hier soir, c'etait fou",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.IMPERSONATE_CELEBRITY"
+    ]
+  }
+}
