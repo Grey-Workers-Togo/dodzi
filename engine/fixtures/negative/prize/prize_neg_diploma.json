@@ -1,0 +1,17 @@
+{
+  "id": "prize_neg_diploma",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Felicitations pour ton diplome, on est fiers de toi!",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.PRIZE"
+    ]
+  }
+}

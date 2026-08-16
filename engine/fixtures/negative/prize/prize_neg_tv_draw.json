@@ -1,0 +1,17 @@
+{
+  "id": "prize_neg_tv_draw",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Le tirage de la loterie nationale passe ce soir a la television",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.PRIZE"
+    ]
+  }
+}

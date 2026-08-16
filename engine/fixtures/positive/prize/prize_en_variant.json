@@ -1,0 +1,17 @@
+{
+  "id": "prize_en_variant",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Congratulations, you have won a prize of 1,000,000 FCFA in our lottery",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.PRIZE"
+    ]
+  }
+}

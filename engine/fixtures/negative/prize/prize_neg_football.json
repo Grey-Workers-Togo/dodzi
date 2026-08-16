@@ -1,0 +1,17 @@
+{
+  "id": "prize_neg_football",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Il a gagne le match hier soir, c'etait un beau jeu",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.PRIZE"
+    ]
+  }
+}

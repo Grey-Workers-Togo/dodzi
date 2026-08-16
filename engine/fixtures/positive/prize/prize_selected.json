@@ -1,0 +1,17 @@
+{
+  "id": "prize_selected",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Votre numero a ete selectionne parmi les 10 gagnants de notre promotion",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.PRIZE"
+    ]
+  }
+}
