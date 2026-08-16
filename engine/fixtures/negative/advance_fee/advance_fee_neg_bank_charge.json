@@ -1,0 +1,17 @@
+{
+  "id": "advance_fee_neg_bank_charge",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Frais de tenue de compte: 1 000 F preleves ce jour. Solde: 45 200 F",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.ADVANCE_FEE"
+    ]
+  }
+}

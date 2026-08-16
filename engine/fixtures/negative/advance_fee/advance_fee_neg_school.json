@@ -1,0 +1,17 @@
+{
+  "id": "advance_fee_neg_school",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Les frais de scolarite sont dus lundi prochain",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.ADVANCE_FEE"
+    ]
+  }
+}

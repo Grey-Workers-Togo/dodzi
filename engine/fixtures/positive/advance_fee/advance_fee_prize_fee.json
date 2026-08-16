@@ -1,0 +1,17 @@
+{
+  "id": "advance_fee_prize_fee",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Pour recevoir votre gain, payez les frais de dossier de 5 000 F",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.ADVANCE_FEE"
+    ]
+  }
+}

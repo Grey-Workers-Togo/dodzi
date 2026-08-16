@@ -1,0 +1,17 @@
+{
+  "id": "advance_fee_neg_taxi_fare",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "J'ai paye les frais de taxi, tu me rembourseras plus tard",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.ADVANCE_FEE"
+    ]
+  }
+}

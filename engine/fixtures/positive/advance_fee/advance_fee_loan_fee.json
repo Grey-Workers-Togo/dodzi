@@ -1,0 +1,17 @@
+{
+  "id": "advance_fee_loan_fee",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Frais d'activation requis avant le deblocage de votre pret",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.ADVANCE_FEE"
+    ]
+  }
+}

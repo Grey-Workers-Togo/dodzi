@@ -1,0 +1,17 @@
+{
+  "id": "advance_fee_customs_fee",
+  "message": {
+    "message_id": "fixture",
+    "source": "whatsapp",
+    "received_at": "2026-08-16T09:12:04Z",
+    "content": {
+      "text": "Votre colis est bloque a la douane. Frais de dedouanement 2 500 F a regler",
+      "language_hint": "fr"
+    }
+  },
+  "expect": {
+    "signals_fired": [
+      "TXT.ADVANCE_FEE"
+    ]
+  }
+}
